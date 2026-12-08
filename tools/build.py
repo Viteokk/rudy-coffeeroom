@@ -2,6 +2,8 @@ import json, os, sys
 
 SITE = sys.argv[1]
 TR = json.load(open(sys.argv[2], encoding='utf-8'))
+# RUDY_V2=1 builds the design preview (photo hero, pick of the week, chalkboard menu)
+V2 = os.environ.get('RUDY_V2') == '1'
 
 CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6v-4z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 3c-.8 1 .8 2 0 3M13 3c-.8 1 .8 2 0 3"/></svg>'
 LOGO = f'<span class="logo-mark">{CUP}</span><span class="logo-text"><b>Rudy</b><small>COFFEEROOM</small></span>'
@@ -28,7 +30,7 @@ def img(src, altkey, alt, cls='', lazy=True):
     l = ' loading="lazy"' if lazy else ''
     return f'<img{c} src="img/{src}" data-i18n-alt="{altkey}" alt="{alt}"{l}>'
 
-VER = '14'
+VER = '16'
 TEL = 'tel:+37368011919'
 PHONE_TXT = '0680 11 919'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -75,7 +77,7 @@ def action_bar(page):
         items.append(f'<a href="meniu.html">{MENU_IC}<span data-i18n="nav.menu">Meniu</span></a>')
     items.append(f'<a href="{MAPS}" target="_blank" rel="noopener">{NAVI_IC}<span data-i18n="bar.directions">{k("bar.directions", "Traseu")}</span></a>')
     items.append(f'<a href="{TEL}" class="call">{PHONE}<span data-i18n="contact.callBtn">{k("contact.callBtn", "Sună")}</span></a>')
-    return f'<nav class="action-bar" aria-label="Rudy Coffeeroom">{"".join(items)}</nav>'
+    return f'<nav class="action-bar" data-i18n-aria="bar.label" aria-label="{k("bar.label", "Acțiuni rapide")}">{"".join(items)}</nav>'
 
 def footer(page):
     links = ''.join(f'<li><a href="{href}" data-i18n="nav.{key}">{ro}</a></li>' for key, href, ro in NAV)
@@ -84,7 +86,7 @@ def footer(page):
         <h4 data-i18n="footer.visit">{k('footer.visit', 'Vizitează-ne')}</h4>
         <ul>
           <li><a href="{MAPS}" target="_blank" rel="noopener" data-i18n="contact.address">{RO['contact.address']}</a></li>
-          <li><a href="{TEL}">{PHONE_TXT}</a></li>
+          <li class="foot-phone"><a href="{TEL}">{PHONE_TXT}</a></li>
         </ul>
         {hours_table()}
       </div>'''
@@ -140,11 +142,11 @@ def page(page_key, title_key, title_ro, body):
 <meta name="description" data-i18n-content="meta.desc" content="{RO['meta.desc']}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Lobster&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Lobster&amp;family=Manrope:wght@400;500;600;700{'&amp;family=Caveat:wght@600;700' if V2 else ''}&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v={VER}">
-{ld}
+{ld}{'<meta name="robots" content="noindex">' if V2 else ''}{'<link rel="preload" as="image" href="img/hero-sm.jpg" media="(max-width: 980px)"><link rel="preload" as="image" href="img/hero.jpg" media="(min-width: 981px)">' if V2 and page_key == 'home' else ''}
 </head>
-<body data-page="{page_key}" data-hours='{HOURS_JSON}'>
+<body{' class="v2"' if V2 else ''} data-page="{page_key}" data-hours='{HOURS_JSON}'>
 <a class="skip" href="#main" data-i18n="a11y.skip">{k('a11y.skip', 'Sari la conținut')}</a>
 {header(page_key)}
 <main id="main">
@@ -237,7 +239,7 @@ home = f'''  <section class="hero">
       </div>
     </div>
   </section>
-
+@@PICK@@
   <section class="cats">
     <div class="wrap">
       <div class="section-head">
@@ -269,6 +271,26 @@ PRICES = {
     'pieMeat': 33, 'pieCabbage': 24, 'piePotato': 24, 'pieCheese': 28, 'pieApple': 24, 'pieCherry': 33,
     'pretzelCheese': 20, 'pretzelSeeds': 16,
 }
+
+def pick_section():
+    if not V2:
+        return ''
+    return f'''
+  <section class="pick">
+    <div class="wrap pick-grid">
+      {img('pick.jpg', 'alt.pick', 'Croissante proaspete')}
+      <div class="pick-copy">
+        {t('pick.eyebrow', 'Recomandarea săptămânii', 'p', 'class="eyebrow"')}
+        {t('pick.title', 'Croissant cu fistic', 'h2')}
+        {t('pick.text', 'Din vitrina noastră, alături de variantele cu vanilie, mango, Nutella și crispy.', 'p')}
+        <p class="pick-price">{PRICES['croissantFilled']} MDL</p>
+        <a href="meniu.html#patiserie" class="btn btn-red" data-i18n="pick.cta">{k('pick.cta', 'Vezi patiseria')}</a>
+      </div>
+    </div>
+  </section>
+'''
+
+home = home.replace('@@PICK@@', pick_section())
 
 def li(key, name, desc=None, desc_key=None, tag=None):
     RO['item.' + key] = name
@@ -406,7 +428,7 @@ for name, html in files.items():
 
 # i18n.js: RO from the pages; RU/EN from reviewed translations, newer files override older ones
 here = os.path.dirname(os.path.abspath(sys.argv[2]))
-layers = [TR] + [json.load(open(os.path.join(here, f), encoding='utf-8')) for f in ('tr_new.json', 'tr_new2.json', 'tr_new3.json', 'tr_new4.json') if os.path.exists(os.path.join(here, f))]
+layers = [TR] + [json.load(open(os.path.join(here, f), encoding='utf-8')) for f in ('tr_new.json', 'tr_new2.json', 'tr_new3.json', 'tr_new4.json', 'tr_new5.json') if os.path.exists(os.path.join(here, f))]
 out = {'ro': dict(sorted(RO.items()))}
 missing = {}
 for lang in ('ru', 'en'):

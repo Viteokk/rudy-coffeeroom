@@ -27,3 +27,16 @@ python3 tools/build.py . tools/i18n/tr.json
 
 ## Still to confirm with the café
 Prices, pastry items (Test 1–3), real photos, holiday hours.
+
+## Design preview (`/preview/`)
+
+A second version of the site with a photo hero, a "pick of the week" block on the home page and a chalkboard-style menu.
+It uses free Unsplash stock photos as placeholders (`preview/img/hero.jpg`, `preview/img/pick.jpg`) until the café sends real photos, and is marked `noindex`.
+
+Rebuild it:
+
+```bash
+RUDY_V2=1 python3 -I tools/build.py preview tools/i18n/tr.json && cp site.css site.js preview/
+```
+
+To replace a photo, overwrite the file in `preview/img/` with the same name.

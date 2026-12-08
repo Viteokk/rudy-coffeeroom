@@ -75,6 +75,7 @@
     if (frame) {
       const u = new URL(frame.getAttribute('src'));
       if (u.searchParams.get('hl') !== lang) { u.searchParams.set('hl', lang); frame.setAttribute('src', u.toString()); }
+      frame.title = t('contact.mapTitle');
     }
 
     renderStatus(t);
@@ -115,7 +116,7 @@
     const mark = id => chips.forEach(c => {
       const on = c.getAttribute('href').endsWith('#' + id);
       c.classList.toggle('active', on);
-      if (on) { c.setAttribute('aria-current', 'true'); bar.scrollTo({ left: c.offsetLeft - (bar.clientWidth - c.clientWidth) / 2, behavior: 'smooth' }); }
+      if (on) { c.setAttribute('aria-current', 'true'); bar.scrollTo({ left: c.offsetLeft - (bar.clientWidth - c.clientWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
       else c.removeAttribute('aria-current');
     });
     const secs = [...document.querySelectorAll('.menu-cat')];
