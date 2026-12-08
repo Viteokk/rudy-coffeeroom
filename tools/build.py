@@ -28,7 +28,7 @@ def img(src, altkey, alt, cls='', lazy=True):
     l = ' loading="lazy"' if lazy else ''
     return f'<img{c} src="img/{src}" data-i18n-alt="{altkey}" alt="{alt}"{l}>'
 
-VER = '13'
+VER = '14'
 TEL = 'tel:+37368011919'
 PHONE_TXT = '0680 11 919'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -252,9 +252,7 @@ home = f'''  <section class="hero">
     </div>
   </section>
 
-  {winter_section()}
-
-  {social_section()}'''
+  {winter_section()}'''
 
 # ---------- MENU ----------
 # Placeholder prices (MDL) — replace with the café's real price list
