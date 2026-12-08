@@ -28,7 +28,7 @@ def img(src, altkey, alt, cls='', lazy=True):
     l = ' loading="lazy"' if lazy else ''
     return f'<img{c} src="img/{src}" data-i18n-alt="{altkey}" alt="{alt}"{l}>'
 
-VER = '11'
+VER = '13'
 TEL = 'tel:+37368011919'
 PHONE_TXT = '0680 11 919'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -205,7 +205,7 @@ CATS = [
     ('matcha', 'matcha', 'Matcha', '🍵', 'Matcha latte, ice matcha'),
     ('ceai', 'tea', 'Ceai natural', '🫖', 'Cătină, ghimbir, zmeură, aloe și kiwi'),
     ('reci', 'cold', 'Băuturi reci', '🍋', 'Limonade, mojito, ice latte'),
-    ('patiserie', 'pastry', 'Patiserie', '🍰', 'Croissante, cheesecake, tiramisu'),
+    ('patiserie', 'pastry', 'Patiserie', '🍰', 'Croissante, plăcinte, covrigi'),
 ]
 cat_cards = ''.join(f'''
         <a class="cat" href="meniu.html#{slug}">
@@ -266,7 +266,10 @@ PRICES = {
     'teaRaspberry': 45, 'teaBlackcurrantRaspberry': 45, 'teaBerries': 45,
     'lemonadeClassic': 50, 'lemonadeAloeKiwi': 55, 'mojitoFresh': 55, 'mojitoStrawberry': 60,
     'cheesecakeBlackcurrant': 55, 'matchaCake': 50, 'cortado': 35, 'mocha': 50, 'hotChocolate': 45,
-    'croissant': 30, 'croissantAlmond': 40, 'painChocolat': 35, 'tiramisu': 60, 'cookie': 25,
+    # Pastry prices from the in-store display (photo, Dec 2026)
+    'croissantFilled': 32, 'snailRaisins': 23, 'sochnik': 22, 'ring': 25, 'sausageRoll': 29,
+    'pieMeat': 33, 'pieCabbage': 24, 'piePotato': 24, 'pieCheese': 28, 'pieApple': 24, 'pieCherry': 33,
+    'pretzelCheese': 20, 'pretzelSeeds': 16,
 }
 
 def li(key, name, desc=None, desc_key=None, tag=None):
@@ -301,9 +304,13 @@ PANELS = [
         li('mojitoStrawberry', 'Mojito căpșună', 'Căpșuni, mentă, lămâie', 'item.mojitoStrawberry.desc'),
         li('iceMatcha', 'Ice matcha'), li('iceLatte', 'Ice latte')]),
     ('patiserie', 'pastry', 'Patiserie', 'ceai-zmeura.jpg', 'alt.cheesecake', 'Ceai de zmeură și mini cheesecake cu coacăză', [
+        li('croissantFilled', 'Croissant', 'fistic, vanilie, mango, Nutella, crispy', 'desc.croissantFilled'),
+        li('snailRaisins', 'Melc cu stafide'), li('sochnik', 'Socinic'), li('ring', 'Inel'),
+        li('pieApple', 'Plăcintă cu mere'), li('pieCherry', 'Plăcintă cu vișine'),
         li('cheesecakeBlackcurrant', 'Mini cheesecake coacăză'), li('matchaCake', 'Prăjitură matcha', tag=True),
-        li('croissant', 'Croissant'), li('croissantAlmond', 'Croissant cu migdale'), li('painChocolat', 'Pain au chocolat'),
-        li('tiramisu', 'Tiramisu'), li('cookie', 'Cookie cu ciocolată')]),
+        li('pieMeat', 'Plăcintă cu carne'), li('pieCabbage', 'Plăcintă cu varză'), li('piePotato', 'Plăcintă cu cartofi'),
+        li('pieCheese', 'Plăcintă cu brânză'), li('sausageRoll', 'Crenvușcă în aluat'),
+        li('pretzelCheese', 'Covrig cu cașcaval'), li('pretzelSeeds', 'Covrig cu semințe')]),
 ]
 chips = ''.join(f'<a class="chip{" active" if i == 0 else ""}" href="#{slug}" data-i18n="tab.{key}">{name}</a>' for i, (slug, key, name, *_ ) in enumerate(PANELS))
 blocks = ''.join(f'''
@@ -401,7 +408,7 @@ for name, html in files.items():
 
 # i18n.js: RO from the pages; RU/EN from reviewed translations, newer files override older ones
 here = os.path.dirname(os.path.abspath(sys.argv[2]))
-layers = [TR] + [json.load(open(os.path.join(here, f), encoding='utf-8')) for f in ('tr_new.json', 'tr_new2.json', 'tr_new3.json') if os.path.exists(os.path.join(here, f))]
+layers = [TR] + [json.load(open(os.path.join(here, f), encoding='utf-8')) for f in ('tr_new.json', 'tr_new2.json', 'tr_new3.json', 'tr_new4.json') if os.path.exists(os.path.join(here, f))]
 out = {'ro': dict(sorted(RO.items()))}
 missing = {}
 for lang in ('ru', 'en'):

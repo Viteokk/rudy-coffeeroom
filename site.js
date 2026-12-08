@@ -6,8 +6,7 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (LANGS.includes(q)) return q;
     try { const s = localStorage.getItem(STORE); if (LANGS.includes(s)) return s; } catch (e) {}
-    const nav = (navigator.language || '').slice(0, 2).toLowerCase();
-    return LANGS.includes(nav) ? nav : 'ro';
+    return 'ro';
   }
 
   // Opening hours in Chișinău local time. Keep in sync with HOURS in the page generator.
@@ -64,9 +63,10 @@
     each('.lang button', b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
 
     // keep the chosen language on internal links
-    each('a[href$=".html"], a[href*=".html#"]', a => {
+    each('a[href*=".html"]', a => {
       const u = new URL(a.getAttribute('href'), location.href);
-      if (lang === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+      if (u.origin !== location.origin) return;
+      u.searchParams.set('lang', lang);
       a.href = u.pathname.split('/').pop() + u.search + u.hash;
     });
 
@@ -81,7 +81,7 @@
 
     try { localStorage.setItem(STORE, lang); } catch (e) {}
     const u = new URL(location.href);
-    if (lang === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+    u.searchParams.set('lang', lang);
     history.replaceState(null, '', u);
   }
 
