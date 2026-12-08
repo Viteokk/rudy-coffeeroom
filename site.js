@@ -120,12 +120,16 @@
       else c.removeAttribute('aria-current');
     });
     const secs = [...document.querySelectorAll('.menu-cat')];
-    let last = null, ticking = false;
+    let last = null, ticking = false, lockUntil = 0;
+    // a tapped chip stays active while the page scrolls to it (sections can share a top in the 2-column menu)
+    chips.forEach(c => c.addEventListener('click', () => { const id = c.getAttribute('href').split('#')[1]; last = id; mark(id); lockUntil = Date.now() + 1200; }));
     const spy = () => {
       ticking = false;
+      if (Date.now() < lockUntil) return;
       const line = bar.getBoundingClientRect().bottom + 24;
       let cur = secs[0];
-      for (const sec of secs) if (sec.getBoundingClientRect().top <= line) cur = sec;
+      let best = -Infinity;
+      for (const sec of secs) { const top = sec.getBoundingClientRect().top; if (top <= line && top > best + 1) { best = top; cur = sec; } }
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = secs[secs.length - 1];
       if (cur.id !== last) { last = cur.id; mark(cur.id); }
     };
