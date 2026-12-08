@@ -28,7 +28,7 @@ def img(src, altkey, alt, cls='', lazy=True):
     l = ' loading="lazy"' if lazy else ''
     return f'<img{c} src="img/{src}" data-i18n-alt="{altkey}" alt="{alt}"{l}>'
 
-VER = '10'
+VER = '11'
 TEL = 'tel:+37368011919'
 PHONE_TXT = '0680 11 919'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -205,7 +205,7 @@ CATS = [
     ('matcha', 'matcha', 'Matcha', '🍵', 'Matcha latte, ice matcha'),
     ('ceai', 'tea', 'Ceai natural', '🫖', 'Cătină, ghimbir, zmeură, aloe și kiwi'),
     ('reci', 'cold', 'Băuturi reci', '🍋', 'Limonade, mojito, ice latte'),
-    ('patiserie', 'pastry', 'Patiserie', '🍰', 'Cheesecake și prăjituri'),
+    ('patiserie', 'pastry', 'Patiserie', '🍰', 'Croissante, cheesecake, tiramisu'),
 ]
 cat_cards = ''.join(f'''
         <a class="cat" href="meniu.html#{slug}">
@@ -257,7 +257,17 @@ home = f'''  <section class="hero">
   {social_section()}'''
 
 # ---------- MENU ----------
-PRICES = {}  # e.g. {'espresso': 25} — filled in when the café sends the price list
+# Placeholder prices (MDL) — replace with the café's real price list
+PRICES = {
+    'espresso': 25, 'americano': 30, 'cappuccino': 40, 'latte': 45, 'flatWhite': 45, 'raff': 50,
+    'raffBrulee': 55, 'decaf': 35, 'iceLatte': 50, 'espressoTonic': 55,
+    'matchaLatte': 55, 'iceMatcha': 60,
+    'teaSeaBuckthornHoney': 45, 'teaGingerHoney': 45, 'teaSeaBuckthornGinger': 45, 'teaAloeKiwi': 50,
+    'teaRaspberry': 45, 'teaBlackcurrantRaspberry': 45, 'teaBerries': 45,
+    'lemonadeClassic': 50, 'lemonadeAloeKiwi': 55, 'mojitoFresh': 55, 'mojitoStrawberry': 60,
+    'cheesecakeBlackcurrant': 55, 'matchaCake': 50, 'cortado': 35, 'mocha': 50, 'hotChocolate': 45,
+    'croissant': 30, 'croissantAlmond': 40, 'painChocolat': 35, 'tiramisu': 60, 'cookie': 25,
+}
 
 def li(key, name, desc=None, desc_key=None, tag=None):
     RO['item.' + key] = name
@@ -277,7 +287,8 @@ PANELS = [
     ('cafea', 'coffee', 'Cafea', 'cafele.jpg', 'alt.coffees', 'Cafele', [
         li('espresso', 'Espresso'), li('americano', 'Americano'), li('cappuccino', 'Cappuccino'), li('latte', 'Latte'),
         li('flatWhite', 'Flat white'), li('raff', 'Raff'), li('raffBrulee', 'Raff crème brûlée'), li('decaf', 'Decaf'),
-        li('iceLatte', 'Ice latte'), li('espressoTonic', 'Espresso tonic')]),
+        li('cortado', 'Cortado'), li('mocha', 'Mocha'), li('iceLatte', 'Ice latte'), li('espressoTonic', 'Espresso tonic'),
+        li('hotChocolate', 'Ciocolată caldă')]),
     ('matcha', 'matcha', 'Matcha', 'matcha-latte.jpg', 'alt.matchaLatte', 'Matcha latte', [
         li('matchaLatte', 'Matcha latte'), li('iceMatcha', 'Ice matcha')]),
     ('ceai', 'tea', 'Ceai natural', 'ceai-catina.jpg', 'alt.teaSeaBuckthorn', 'Ceai natural de cătină', [
@@ -291,7 +302,8 @@ PANELS = [
         li('iceMatcha', 'Ice matcha'), li('iceLatte', 'Ice latte')]),
     ('patiserie', 'pastry', 'Patiserie', 'ceai-zmeura.jpg', 'alt.cheesecake', 'Ceai de zmeură și mini cheesecake cu coacăză', [
         li('cheesecakeBlackcurrant', 'Mini cheesecake coacăză'), li('matchaCake', 'Prăjitură matcha', tag=True),
-        li('test1', 'Test 1'), li('test2', 'Test 2'), li('test3', 'Test 3')]),
+        li('croissant', 'Croissant'), li('croissantAlmond', 'Croissant cu migdale'), li('painChocolat', 'Pain au chocolat'),
+        li('tiramisu', 'Tiramisu'), li('cookie', 'Cookie cu ciocolată')]),
 ]
 chips = ''.join(f'<a class="chip{" active" if i == 0 else ""}" href="#{slug}" data-i18n="tab.{key}">{name}</a>' for i, (slug, key, name, *_ ) in enumerate(PANELS))
 blocks = ''.join(f'''
@@ -389,7 +401,7 @@ for name, html in files.items():
 
 # i18n.js: RO from the pages; RU/EN from reviewed translations, newer files override older ones
 here = os.path.dirname(os.path.abspath(sys.argv[2]))
-layers = [TR] + [json.load(open(os.path.join(here, f), encoding='utf-8')) for f in ('tr_new.json', 'tr_new2.json') if os.path.exists(os.path.join(here, f))]
+layers = [TR] + [json.load(open(os.path.join(here, f), encoding='utf-8')) for f in ('tr_new.json', 'tr_new2.json', 'tr_new3.json') if os.path.exists(os.path.join(here, f))]
 out = {'ro': dict(sorted(RO.items()))}
 missing = {}
 for lang in ('ru', 'en'):
