@@ -394,14 +394,16 @@ footer.site .hours tr.today td { color: #fff; font-weight: 700; }
 .v2[data-page="menu"] .menu-list .price { font-family: "Caveat", cursive; font-size: 27px; line-height: 1; color: #fffaf0; }
 .v2[data-page="menu"] .tag { background: rgba(196,220,124,.16); color: #d5e8a4; }
 
-/* chalkboard menu: two columns of boards on wide screens, pastries full width */
+/* menu: two columns of categories on wide screens, pastries full width (both designs) */
 @media (min-width: 981px) {
-  .v2[data-page="menu"] .menu-wrap .wrap { columns: 2; column-gap: 72px; }
-  .v2[data-page="menu"] .menu-cat { display: block; break-inside: avoid; padding: 36px 0 28px; }
-  .v2[data-page="menu"] .menu-cat h2 { position: static; margin-bottom: 10px; }
-  .v2[data-page="menu"] .menu-cat#patiserie { column-span: all; border-top: 1px dashed rgba(255,255,255,.18); margin-top: 8px; }
-  .v2[data-page="menu"] #patiserie .menu-list { columns: 2; column-gap: 72px; }
-  .v2[data-page="menu"] #patiserie .menu-list li { break-inside: avoid; border-bottom: 1px dashed rgba(255,255,255,.12); padding-top: 16px; }
+  [data-page="menu"] .menu-wrap .wrap { columns: 2; column-gap: 72px; }
+  [data-page="menu"] .menu-cat { display: block; break-inside: avoid; padding: 36px 0 28px; }
+  [data-page="menu"] .menu-cat h2 { position: static; margin-bottom: 10px; }
+  [data-page="menu"] .menu-cat#patiserie { column-span: all; border-top: 1px solid var(--line); margin-top: 8px; }
+  [data-page="menu"] #patiserie .menu-list { columns: 2; column-gap: 72px; }
+  [data-page="menu"] #patiserie .menu-list li { break-inside: avoid; border-bottom: 1px dashed var(--line); padding-top: 16px; }
+  .v2[data-page="menu"] .menu-cat#patiserie { border-top: 1px dashed rgba(255,255,255,.18); }
+  .v2[data-page="menu"] #patiserie .menu-list li { border-bottom-color: rgba(255,255,255,.12); }
 }
 
 @media (max-width: 980px) {
